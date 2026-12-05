@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SupplyInsight AI</title>
+<link rel="canonical" href="https://www.supplyinsightai.com/">
+<meta property="og:title" content="SupplyInsight AI">
+<meta property="og:image" content="https://www.supplyinsightai.com/video/poster.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231a62a3%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22%3ESI%3C/text%3E%3C/svg%3E">
+<meta name="description" content="AI-powered supplier intelligence for all supply chains. Clear risk signals, lead-time warnings and smarter reorder recommendations from the data you already have, without replacing your ERP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, monochrome: a supply chain tool built by practitioners.
+   IDEA: the current Squarespace look (grey paper, black ink, glass sphere), made sharper and faster.
+   PICTURE: the glass-sphere photo in the hero; the product demo video as the second picture.
+   COLOUR and TYPE: pale grey paper, black ink, one blue accent from the old form button; Inter Tight.
+   LAYOUT: nav, hero, demo, about, black early-access band, footer. Stacks below 760px. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ebebef,#0f1012);--paper:light-dark(#f6f6f8,#17181b);
+  --ink:light-dark(#0b0b0c,#ececf0);--muted:light-dark(#55565c,#a3a4ab);
+  --line:light-dark(#cfd0d6,#2c2d32);--accent:light-dark(#1a62a3,#5aa2e6);
+  --band:#000;--bandInk:#ececf0;--bandMuted:#a3a4ab}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.preview{background:var(--accent);color:#fff;font-size:13px;text-align:center;padding:6px 16px}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+header.scrolled{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:600;font-size:18px;text-decoration:none;letter-spacing:-.01em;margin-right:auto}
+.nav a.l{text-decoration:none;font-size:15px;color:var(--muted)}
+.nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(24px,5vw,64px) clamp(40px,7vw,96px)}
+.hero figure{margin:0;aspect-ratio:4/5;overflow:hidden;background:#cfcfd4}
+.hero figure img{width:100%;height:100%;object-fit:cover;object-position:28% 50%}
+h1{font-weight:500;font-size:clamp(38px,5.4vw,68px);line-height:1.03;letter-spacing:-.025em;margin:0 0 24px;text-wrap:balance}
+.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.45;color:var(--ink);margin:0 0 28px;max-width:34em;font-style:italic}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.small{font-size:14px;color:var(--muted);margin:0}
+
+/* demo */
+.demo{padding-block:clamp(40px,6vw,88px);border-top:1px solid var(--line)}
+h2{font-weight:500;font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.demo .intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;margin-bottom:28px}
+.demo .intro p{margin:0;color:var(--muted);max-width:40em}
+.player{position:relative;background:#0f1419;aspect-ratio:16/9;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.player video{width:100%;height:100%;object-fit:contain}
+.player .sound{position:absolute;right:16px;bottom:16px;background:rgba(255,255,255,.94);color:#0b0b0c;border-color:#fff}
+.player.full .sound{display:none}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:28px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{border-top:1px solid var(--ink);padding-top:12px;font-size:15px;color:var(--muted)}
+.steps b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
+
+/* about */
+.about{padding-block:clamp(40px,6vw,96px);border-top:1px solid var(--line)}
+.about .big{font-weight:500;font-size:clamp(64px,15vw,220px);line-height:.9;letter-spacing:-.045em;margin:0 0 clamp(28px,4vw,56px)}
+.about .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,6vw,96px);align-items:start}
+.about p{font-size:clamp(18px,1.6vw,21px);line-height:1.5;margin:0 0 1.1em;max-width:36em}
+.about figure{margin:0;aspect-ratio:3/4;overflow:hidden}
+.about figure img{width:100%;height:100%;object-fit:cover}
+
+/* early access band */
+.band{background:var(--band);color:var(--bandInk);padding-block:clamp(48px,7vw,104px)}
+.band .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px)}
+.band h2{color:var(--bandInk)}
+.band .grid>div>p{color:var(--bandMuted);margin:0;max-width:28em}
+form{display:grid;gap:18px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+label{display:grid;gap:6px;font-size:14px;color:var(--bandInk)}
+label span{color:var(--bandMuted);font-size:13px}
+input,textarea{font:16px/1.4 inherit;font-family:inherit;color:var(--bandInk);background:transparent;border:0;border-bottom:1px solid #55565c;padding:10px 0;border-radius:0;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{border-bottom-color:var(--bandInk);outline:none}
+.band .btn{background:var(--bandInk);color:#000;border-color:var(--bandInk);justify-self:start}
+.note{font-size:14px;color:#9fd0a8;min-height:1.4em;margin:0}
+
+/* footer */
+footer{background:var(--band);color:var(--bandInk);border-top:1px solid #2c2d32;padding-block:clamp(40px,5vw,72px) 32px}
+footer .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+footer h3{font-weight:500;font-size:26px;margin:0 0 10px;letter-spacing:-.01em}
+footer p{color:var(--bandMuted);margin:0 0 18px;font-size:15px}
+.sub{display:flex;gap:8px;flex-wrap:wrap}
+.sub input{flex:1 1 220px;border:1px solid #55565c;padding:12px 14px}
+.legal{margin-top:48px;font-size:13px;color:#7c7d84;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:760px){
+  .nav a.l{display:none}
+  .hero,.about .cols,.band .grid,footer .grid,.demo .intro{grid-template-columns:minmax(0,1fr)}
+  .hero figure{aspect-ratio:16/10;order:-1}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about figure{aspect-ratio:16/10}
+  .row2{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="#top">SupplyInsight AI</a>
+    <a class="l" href="#demo">Demo</a>
+    <a class="l" href="#about">About us</a>
+    <a class="l" href="#contact">Contact us</a>
+    <a class="btn" href="#early-access">Request early access</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <figure><img src="img/sphere.jpg" alt="A glass sphere resting on a dark marble surface" width="1400" height="764"></figure>
+    <div>
+      <h1>AI-powered supplier intelligence for all supply chains</h1>
+      <p class="lede">We turn your existing purchasing, sales, and supplier data into clear risk signals, lead-time warnings, and smarter reorder recommendations, without replacing your ERP.</p>
+      <div class="cta">
+        <a class="btn" href="#early-access">Request early access</a>
+        <a class="btn ghost" href="#demo" id="watch">Watch the demo</a>
+      </div>
+      <p class="small">Built by supply chain professionals using real operational data</p>
+    </div>
+  </section>
+
+  <section class="wrap demo" id="demo">
+    <div class="intro">
+      <div>
+        <h2>See it in action</h2>
+        <p>Every planning change has a reason. SupplyInsight keeps it, so months later anyone can ask why and get an answer backed by evidence.</p>
+      </div>
+      <p class="small">1 min 29 s · fictional sample data</p>
+    </div>
+    <div class="player" id="player">
+      <video id="vid" src="video/loop.mp4" poster="video/poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Product demo"></video>
+      <button class="btn sound" id="sound" type="button">▶&nbsp; Watch with sound</button>
+    </div>
+    <ol class="steps">
+      <li><b>Load your ERP data</b>Purchase orders from any export. Columns are mapped automatically.</li>
+      <li><b>Add planning rules</b>Your planning tool's weekly export. Every change is detected.</li>
+      <li><b>Capture the reason</b>One line from the planner, kept for good.</li>
+      <li><b>Ask anything</b>Answers cite the rule change, the reason and the supplier's email.</li>
+    </ol>
+  </section>
+
+  <section class="wrap about" id="about">
+    <h2 class="big">About Us</h2>
+    <div class="cols">
+      <div>
+        <p>SupplyInsight AI was created to help procurement and supply chain teams make better supplier decisions using the data they already have.</p>
+        <p>The idea came from first-hand experience managing complex supplier networks, long lead times, and limited visibility across purchasing, logistics, and performance data. Too often, critical supplier risks are hidden in spreadsheets and reports that are reviewed too late.</p>
+        <p>SupplyInsight AI aims to change that by turning internal supply chain data into clear, actionable insights, highlighting supplier risk, lead-time issues, and cost exposure before they become problems.</p>
+        <p>We are currently working with early users to validate the product and shape its direction. If you manage suppliers and would like to provide feedback or participate in early access, we would love to hear from you.</p>
+      </div>
+      <figure><img src="img/pen.jpg" alt="A silver pen on white marble" loading="lazy" width="1400" height="764"></figure>
+    </div>
+  </section>
+</main>
+
+<section class="band" id="early-access">
+  <div class="wrap grid">
+    <div>
+      <h2>Request Early Access</h2>
+      <p>Tell us a little about your supply chain and what you'd like to solve.</p>
+    </div>
+    <form id="ea" novalidate>
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="row2">
+        <label>First name <span>(required)</span><input name="first" autocomplete="given-name" required></label>
+        <label>Last name <span>(required)</span><input name="last" autocomplete="family-name" required></label>
+      </div>
+      <label>Email <span>(required)</span><input name="email" type="email" autocomplete="email" required></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+      <label>Project details <span>(required)</span><textarea name="details" required></textarea></label>
+      <button class="btn" type="submit">Submit</button>
+      <p class="note" id="eaNote" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h3>Join our mailing list</h3>
+        <p>Occasional product updates and practical supply chain insights. No spam.</p>
+        <form class="sub" id="ml" novalidate>
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <input name="email" type="email" placeholder="Email address" aria-label="Email address" autocomplete="email" required>
+          <button class="btn" type="submit">Sign up</button>
+        </form>
+        <p class="note" id="mlNote" role="status"></p>
+      </div>
+      <div>
+        <h3>Contact us</h3>
+        <p><a href="mailto:contact@supplyinsightai.com">contact@supplyinsightai.com</a></p>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 SupplyInsight AI</span><a href="#top">Back to top</a></div>
+  </div>
+</footer>
+
+<script>
+{
+  const header = document.querySelector('header');
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+  const player = document.getElementById('player');
+  const vid = document.getElementById('vid');
+  const playFull = () => {
+    if (player.classList.contains('full')) return;
+    player.classList.add('full');
+    vid.src = 'video/demo.mp4';
+    vid.loop = false; vid.muted = false; vid.controls = true;
+    vid.play().catch(() => {});
+  };
+  document.getElementById('sound').addEventListener('click', playFull);
+  document.getElementById('watch').addEventListener('click', () => setTimeout(playFull, 450));
+
+  const ENDPOINT = 'https://formsubmit.co/ajax/contact@supplyinsightai.com';
+  const wire = (formId, noteId, subject, msg) => {
+    const f = document.getElementById(formId), n = document.getElementById(noteId);
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const bad = [...f.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
+      if (bad) { n.style.color = '#f2a29b'; n.textContent = 'Please fill in the required fields.'; bad.focus(); return; }
+      const btn = f.querySelector('button'); btn.disabled = true;
+      n.style.color = ''; n.textContent = 'Sending…';
+      try {
+        const data = Object.fromEntries(new FormData(f));
+        data._subject = subject; data._template = 'table'; data._captcha = 'false';
+        const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        if (!r.ok) throw new Error(r.status);
+        n.textContent = msg; f.reset();
+      } catch {
+        n.style.color = '#f2a29b';
+        n.innerHTML = 'Something went wrong. Please email <a href="mailto:contact@supplyinsightai.com">contact@supplyinsightai.com</a>.';
+      } finally { btn.disabled = false; }
+    });
+  };
+  wire('ea', 'eaNote', 'Early access request (website)', "Thanks. We've got your request.");
+  wire('ml', 'mlNote', 'Mailing list signup (website)', 'Thanks for signing up.');
+}
+</script>
+</body>
+</html>
