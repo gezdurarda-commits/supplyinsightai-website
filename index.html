@@ -66,6 +66,17 @@ h2{font-weight:500;font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacin
 .steps li{border-top:1px solid var(--ink);padding-top:12px;font-size:15px;color:var(--muted)}
 .steps b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
 
+/* agents */
+.agents{padding-block:clamp(40px,6vw,88px);border-top:1px solid var(--line)}
+.agents .intro p{margin:0 0 28px;color:var(--muted);max-width:40em}
+.agent{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,56px);align-items:start;border-top:1px solid var(--ink);padding-top:24px}
+.agent h3{font-weight:500;font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 12px}
+.agent p{margin:0 0 14px}
+.agent ul{margin:0 0 18px;padding-left:1.1em;color:var(--muted);font-size:15px}
+.agent li{margin-bottom:6px}
+.tag{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.agents .more{margin-top:28px}
+
 /* about */
 .about{padding-block:clamp(40px,6vw,96px);border-top:1px solid var(--line)}
 .about .big{font-weight:500;font-size:clamp(64px,15vw,220px);line-height:.9;letter-spacing:-.045em;margin:0 0 clamp(28px,4vw,56px)}
@@ -100,7 +111,7 @@ footer p{color:var(--bandMuted);margin:0 0 18px;font-size:15px}
 
 @media (max-width:760px){
   .nav a.l{display:none}
-  .hero,.about .cols,.band .grid,footer .grid,.demo .intro{grid-template-columns:minmax(0,1fr)}
+  .hero,.agent,.about .cols,.band .grid,footer .grid,.demo .intro{grid-template-columns:minmax(0,1fr)}
   .hero figure{aspect-ratio:16/10;order:-1}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .about figure{aspect-ratio:16/10}
@@ -114,6 +125,7 @@ footer p{color:var(--bandMuted);margin:0 0 18px;font-size:15px}
   <nav class="wrap nav" aria-label="Main">
     <a class="logo" href="#top">SupplyInsight AI</a>
     <a class="l" href="#demo">Demo</a>
+    <a class="l" href="#agents">Agents</a>
     <a class="l" href="#about">About us</a>
     <a class="l" href="#contact">Contact us</a>
     <a class="btn" href="#early-access">Request early access</a>
@@ -152,6 +164,30 @@ footer p{color:var(--bandMuted);margin:0 0 18px;font-size:15px}
       <li><b>Capture the reason</b>One line from the planner, kept for good.</li>
       <li><b>Ask anything</b>Answers cite the rule change, the reason and the supplier's email.</li>
     </ol>
+  </section>
+
+  <section class="wrap agents" id="agents">
+    <div class="intro">
+      <div>
+        <h2>Agents for supply chain teams</h2>
+        <p>Small AI agents that take one repetitive job off your team. Each one shows its reasons, holds anything risky for a person, and never sends or posts on its own.</p>
+      </div>
+    </div>
+    <article class="agent">
+      <div class="player"><video src="video/m6.mp4" poster="video/m6_poster.jpg" controls preload="none" playsinline aria-label="Logistics Invoice Accrual Coder demo"></video></div>
+      <div>
+        <p class="tag">Agent 01 · Finance &amp; logistics</p>
+        <h3>Logistics Invoice Accrual Coder</h3>
+        <p>Reads forwarder, broker and courier invoices from the inbox, in any layout or language, and codes each charge to the right GL account.</p>
+        <ul>
+          <li>Holds duplicates, changed bank details and totals that don't add up, each with a reason</li>
+          <li>Raises a security alert when a document tries to give it instructions</li>
+          <li>Drafts the month-end accrual email for finance, split by currency</li>
+        </ul>
+        <p class="small">1 min 39 s · fictional sample data</p>
+      </div>
+    </article>
+    <p class="small more">More agents coming soon. <a href="#early-access">Tell us which job you'd hand over first.</a></p>
   </section>
 
   <section class="wrap about" id="about">
