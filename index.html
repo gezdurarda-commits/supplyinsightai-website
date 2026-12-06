@@ -76,6 +76,7 @@ h2{font-weight:500;font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacin
 .agent li{margin-bottom:6px}
 .tag{font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
 .agents .more{margin-top:28px}
+.agent+.agent{margin-top:56px}
 
 /* about */
 .about{padding-block:clamp(40px,6vw,96px);border-top:1px solid var(--line)}
@@ -174,9 +175,23 @@ footer p{color:var(--bandMuted);margin:0 0 18px;font-size:15px}
       </div>
     </div>
     <article class="agent">
+      <div class="player"><video src="video/m5.mp4" poster="video/m5_poster.jpg" controls preload="none" playsinline aria-label="Stockout Early Warning demo"></video></div>
+      <div>
+        <p class="tag">Agent 01 · Supply planning</p>
+        <h3>Stockout Early Warning</h3>
+        <p>Every Monday, checks every item at every warehouse and lists the ones that will run out within 7, 14 or 28 days, sorted by how soon.</p>
+        <ul>
+          <li>Sees what the weekly cover check misses: demand running ahead of forecast and suppliers that are often late</li>
+          <li>Suggests the action that fits the time left: chase, transfer, expedite or bring an order forward</li>
+          <li>Checks the data first and never guesses: items without a forecast go to a person</li>
+        </ul>
+        <p class="small">1 min 34 s · fictional sample data</p>
+      </div>
+    </article>
+    <article class="agent">
       <div class="player"><video src="video/m6.mp4" poster="video/m6_poster.jpg" controls preload="none" playsinline aria-label="Logistics Invoice Accrual Coder demo"></video></div>
       <div>
-        <p class="tag">Agent 01 · Finance &amp; logistics</p>
+        <p class="tag">Agent 02 · Finance &amp; logistics</p>
         <h3>Logistics Invoice Accrual Coder</h3>
         <p>Reads forwarder, broker and courier invoices from the inbox, in any layout or language, and codes each charge to the right GL account.</p>
         <ul>
