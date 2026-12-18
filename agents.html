@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SupplyInsight AI agents</title>
+<meta name="claude:search" content="A catalogue page listing AI agents for supply chain and logistics teams, grouped by area like departments in an online shop. Visitors filter by area or status, search, and play the demo video of any live agent. Grey paper, black ink and one blue accent, with poster thumbnails for live demos and line drawings for planned agents.">
+<meta name="description" content="Every SupplyInsight AI agent, grouped by the part of the supply chain it works in: planning, suppliers, warehouse, transport, finance and customer orders.">
+<link rel="canonical" href="https://www.supplyinsightai.com/agents.html">
+<meta property="og:title" content="SupplyInsight AI agents">
+<meta property="og:image" content="https://www.supplyinsightai.com/video/transport_poster.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231a62a3%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22%3ESI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Same system as index.html: pale grey paper, black ink, one blue accent, Inter Tight.
+   This page is the shop floor: department rail, filter bar, product grid, video modal. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ebebef,#0f1012);--paper:light-dark(#f6f6f8,#17181b);
+  --ink:light-dark(#0b0b0c,#ececf0);--muted:light-dark(#55565c,#a3a4ab);
+  --line:light-dark(#cfd0d6,#2c2d32);--accent:light-dark(#1a62a3,#5aa2e6);
+  --tile:light-dark(#dfe0e5,#212226);
+  --band:#000;--bandInk:#ececf0;--bandMuted:#a3a4ab}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:136px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.preview{background:var(--accent);color:#fff;font-size:13px;text-align:center;padding:6px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn.ghost{background:transparent;color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.small{font-size:14px;color:var(--muted);margin:0}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:600;font-size:18px;text-decoration:none;letter-spacing:-.01em;margin-right:auto}
+.nav a.l{text-decoration:none;font-size:15px;color:var(--muted)}
+.nav a.l:hover,.nav a.l[aria-current]{color:var(--ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:end;padding-block:clamp(32px,5vw,72px) clamp(24px,3vw,40px)}
+h1{font-weight:500;font-size:clamp(38px,5.4vw,68px);line-height:1.03;letter-spacing:-.025em;margin:0 0 20px;text-wrap:balance}
+.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.45;margin:0;max-width:34em;font-style:italic}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}
+.tally div{border-top:1px solid var(--ink);padding-top:10px}
+.tally dt{font-size:14px;color:var(--muted)}
+.tally dd{margin:0;font-size:clamp(36px,4.4vw,56px);font-weight:500;letter-spacing:-.03em;line-height:1}
+.tally .live dd{color:var(--accent)}
+
+/* departments */
+.depts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:clamp(28px,4vw,48px)}
+.depts button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--paper);padding:16px 16px 14px;display:grid;gap:10px;align-content:start;min-height:132px}
+.depts button:hover{background:color-mix(in srgb,var(--paper) 80%,var(--accent) 6%)}
+.depts button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.depts button[aria-pressed=true] .c{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.depts button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.depts svg{width:40px;height:40px}
+.depts b{font-weight:600;font-size:15px;line-height:1.25}
+.depts .c{font-size:13px;color:var(--muted)}
+
+/* filter bar */
+.bar{position:sticky;top:65px;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-block:10px}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:2px}
+.seg button{all:unset;box-sizing:border-box;cursor:pointer;min-height:42px;padding:0 16px;display:inline-flex;align-items:center;font-size:15px}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.search{flex:1 1 220px;display:flex}
+.search input{width:100%;font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:10px 14px;min-height:44px}
+.search input:focus{border-color:var(--ink);outline:none}
+#count{margin-left:auto}
+
+/* grid */
+.group{padding-block:clamp(28px,4vw,48px) 8px}
+.group header,.ghead{position:static;background:none;backdrop-filter:none;border:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:end;border-top:1px solid var(--ink);padding-top:16px;margin-bottom:22px}
+h2{font-weight:500;font-size:clamp(28px,3.2vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.ghead p{margin:6px 0 0;color:var(--muted);max-width:44em;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(16px,2vw,24px)}
+.card{background:var(--paper);display:flex;flex-direction:column;border:1px solid var(--line)}
+.thumb{all:unset;box-sizing:border-box;display:block;position:relative;aspect-ratio:16/10;background:var(--tile);overflow:hidden;cursor:default}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+button.thumb{cursor:pointer}
+button.thumb:hover img{transform:scale(1.03)}
+button.thumb:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.play{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);color:#0b0b0c;font-size:14px;font-weight:500;padding:8px 12px 8px 10px;border-radius:2px}
+.play svg{width:14px;height:14px}
+.thumb .art{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
+.thumb .art svg{width:46%;height:62%}
+.pill{position:absolute;right:12px;top:12px;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.pill.live{background:var(--accent);color:#fff;border-color:var(--accent)}
+.body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-weight:600;font-size:19px;line-height:1.2;margin:0;letter-spacing:-.01em}
+.body p{margin:0;font-size:15px;line-height:1.5}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.src span{font-size:13px;color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:2px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:10px 16px;font-size:14px;min-height:48px}
+.foot a,.foot button{all:unset;cursor:pointer;color:var(--accent);font-weight:500}
+.foot a:focus-visible,.foot button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.foot span{color:var(--muted)}
+.empty{padding:48px 0;color:var(--muted)}
+
+/* modal */
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(1100px,94vw);max-height:92vh;overflow:auto;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+.mv{background:#0f1419;aspect-ratio:16/9}
+.mv video{width:100%;height:100%;object-fit:contain}
+.mb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;padding:20px clamp(16px,3vw,32px) 24px}
+.mb h3{font-weight:500;font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0 0 8px}
+.mb p{margin:0 0 10px}
+.mb ul{margin:0;padding-left:1.1em;color:var(--muted);font-size:15px}
+.mb li{margin-bottom:6px}
+.tag{font-size:14px;color:var(--accent);margin:0 0 6px}
+.close{position:sticky;top:0;display:flex;justify-content:flex-end;padding:8px;background:#0f1419;z-index:1}
+.close button{min-height:40px;background:rgba(255,255,255,.95);color:#0b0b0c;border-color:#fff}
+
+/* ask band */
+.band{background:var(--band);color:var(--bandInk);padding-block:clamp(48px,7vw,96px);margin-top:clamp(40px,6vw,80px)}
+.band .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:24px clamp(28px,6vw,96px);align-items:end}
+.band h2{color:var(--bandInk);font-size:clamp(32px,4vw,48px)}
+.band p{color:var(--bandMuted);margin:12px 0 0;max-width:30em}
+.band .btn{background:var(--bandInk);color:#000;border-color:var(--bandInk);justify-self:start}
+footer{background:var(--band);color:#7c7d84;border-top:1px solid #2c2d32;padding-block:24px;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:980px){.depts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+  .nav a.l{display:none}
+  .hero,.band .wrap,.mb{grid-template-columns:minmax(0,1fr)}
+  .depts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .depts button{min-height:104px}
+  #count{margin-left:0}
+  .bar{top:65px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="./">SupplyInsight AI</a>
+    <a class="l" href="./#demo">Demo</a>
+    <a class="l" href="#top" aria-current="page">All agents</a>
+    <a class="l" href="./#about">About us</a>
+    <a class="l" href="./#contact">Contact us</a>
+    <a class="btn" href="./#early-access">Request early access</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <h1>Agents for every part of your supply chain</h1>
+      <p class="lede">Each agent takes one repetitive job off your team. Pick an area, watch the ones that are live, and tell us which planned agent you'd hand work to first.</p>
+    </div>
+    <dl class="tally" id="tally"></dl>
+  </section>
+
+  <nav class="wrap" aria-label="Areas"><div class="depts" id="depts"></div></nav>
+
+  <div class="bar">
+    <div class="wrap">
+      <div class="seg" role="group" aria-label="Status" id="seg">
+        <button type="button" data-s="all" aria-pressed="true">All</button>
+        <button type="button" data-s="live" aria-pressed="false">Live demos</button>
+        <button type="button" data-s="planned" aria-pressed="false">Planned</button>
+      </div>
+      <label class="search"><input id="q" type="search" placeholder="Search agents, e.g. invoice, ASN, picking" aria-label="Search agents" autocomplete="off"></label>
+      <p class="small" id="count" role="status"></p>
+    </div>
+  </div>
+
+  <div class="wrap" id="list"></div>
+</main>
+
+<section class="band">
+  <div class="wrap">
+    <div>
+      <h2>Missing the job you want off your desk?</h2>
+      <p>We build the next agents with early users. Tell us the task, the systems it touches and how often it comes round.</p>
+    </div>
+    <a class="btn" href="./#early-access">Request early access</a>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 SupplyInsight AI</span><span>All demos use fictional sample data.</span></div></footer>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="close"><button class="btn" type="button" id="dClose">Close</button></div>
+  <div class="mv"><video id="dVid" controls playsinline preload="none"></video></div>
+  <div class="mb">
+    <div><p class="tag" id="dTag"></p><h3 id="dTitle"></h3><p id="dJob"></p><p class="small" id="dLen"></p></div>
+    <ul id="dPts"></ul>
+  </div>
+</dialog>
+
+<script>
+{
+  const ICON = {
+    plan:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 40h36"/><path d="M8 32l9-9 7 5 15-15"/><path d="M32 13h7v7"/><path d="M8 40V36M17 40V31M26 40V34M35 40V26" opacity=".45"/></svg>',
+    source:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 41V22l10 6v-6l10 6v-6l10 6V8h6v33z"/><path d="M5 41h38"/><path d="M12 35h4M21 35h4M30 35h4"/></svg>',
+    wh:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42V8M42 42V8M6 18h36M6 30h36"/><rect x="10" y="10" width="9" height="8"/><rect x="21" y="12" width="7" height="6"/><rect x="11" y="22" width="12" height="8"/><rect x="28" y="23" width="9" height="7"/><rect x="14" y="35" width="8" height="7"/><rect x="25" y="34" width="12" height="8"/></svg>',
+    tr:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h25v22H4zM29 19h8l7 8v7H29z"/><circle cx="12" cy="36" r="4"/><circle cx="36" cy="36" r="4"/><path d="M33 20v7h10"/></svg>',
+    fin:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4h20l8 8v32l-4-3-4 3-4-3-4 3-4-3-4 3-4-3z"/><path d="M30 4v8h8"/><path d="M16 18h12M16 25h16M16 32h9"/><path d="M31 32h3"/></svg>',
+    cust:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l18-9 18 9v19l-18 9-18-9z"/><path d="M6 15l18 9 18-9M24 24v19"/><path d="M15 10.5l18 9"/><path d="M30 33l3 3 6-7"/></svg>'
+  };
+  const AREAS = [
+    {id:'plan', name:'Planning & inventory', blurb:'Forecasts, stock cover and the reasons behind every planning change.'},
+    {id:'source', name:'Sourcing & suppliers', blurb:'Purchase orders, supplier promises and the risk hiding in them.'},
+    {id:'wh', name:'Warehouse', blurb:'What the WMS says against what is happening on the floor.'},
+    {id:'tr', name:'Transport & tracking', blurb:'Where every shipment is, what it costs and what is about to slip.'},
+    {id:'fin', name:'Finance & trade compliance', blurb:'Freight invoices, landed cost, duties and the month-end close.'},
+    {id:'cust', name:'Orders & customers', blurb:'Promises to customers, and keeping them honest when supply moves.'}
+  ];
+  /* status: live = has a recorded demo; planned = on the roadmap, no demo yet */
+  const AGENTS = [
+    {a:'plan', n:'Planning Memory', live:1, v:'demo.mp4', p:'poster.png', len:'1 min 29 s',
+     j:'Keeps the reason behind every planning rule change, so months later anyone can ask why and get an answer backed by evidence.',
+     s:['ERP purchase orders','Planning tool export','Email'],
+     pts:['Loads purchase orders from any ERP export and maps the columns automatically','Spots every change in the weekly planning rules export','Captures one line from the planner on why, and keeps it','Answers cite the rule change, the reason and the supplier email']},
+    {a:'plan', n:'Stockout Early Warning', live:1, v:'m5.mp4', p:'m5_poster.jpg', len:'1 min 34 s',
+     j:'Every Monday, checks every item at every warehouse and lists the ones that will run out within 7, 14 or 28 days.',
+     s:['ERP stock','Forecast','Open POs'],
+     pts:['Sees what the weekly cover check misses: demand running ahead of forecast and suppliers that are often late','Suggests the action that fits the time left: chase, transfer, expedite or bring an order forward','Checks the data first and never guesses: items without a forecast go to a person']},
+    {a:'plan', n:'Demand Shift Watch', j:'Flags items selling well above or below forecast this week and says which forecasts to review first.', s:['Sales orders','Forecast']},
+    {a:'plan', n:'Safety Stock Tuner', j:'Recalculates safety stock from real demand swings and supplier lateness, and shows the cash each change frees or ties up.', s:['Sales history','Receipts','Item master']},
+    {a:'plan', n:'Excess & Obsolete Finder', j:'Finds slow and dead stock before the write-off, with options to transfer, return to supplier or clear.', s:['Stock on hand','Sales history','Costs']},
+    {a:'plan', n:'S&OP Pack Builder', j:'Drafts the monthly S&OP pack: demand changes, supply gaps and the decisions the meeting needs to make.', s:['Forecast','Supply plan','Last month’s minutes']},
+
+    {a:'source', n:'Supplier Risk Radar', j:'Watches each supplier for late deliveries, quality holds and outside news, and raises a risk with the evidence attached.', s:['Receipts','Quality records','News']},
+    {a:'source', n:'PO Confirmation Chaser', j:'Finds purchase orders the supplier hasn’t confirmed, drafts the chase email and logs the reply against the PO.', s:['Open POs','Supplier email']},
+    {a:'source', n:'Lead-time Drift Monitor', j:'Compares quoted lead times with what really happened and suggests the new figure for the item master.', s:['PO history','Receipts','Item master']},
+    {a:'source', n:'Supplier Scorecard', j:'Builds a monthly scorecard per supplier for on-time, in-full, quality and price, ready for the review meeting.', s:['Receipts','Invoices','Quality records']},
+    {a:'source', n:'Quote Comparison', j:'Reads supplier quotes in any layout and lines them up on landed cost, lead time and terms.', s:['Quote PDFs','Email','Freight rates']},
+
+    {a:'wh', n:'Warehouse Pulse', live:1, v:'warehouse.mp4', p:'warehouse_poster.jpg', len:'1 min 58 s',
+     j:'A live view of the DC for a manager on the floor, joining WMS records with RF scans, dock sensors and cage badge swipes.',
+     s:['WMS','RF scans','Dock sensors','Badge swipes'],
+     pts:['Sends a red alert at noon when order volume is well above a normal day, with the reasons and what to do now','Finds where the WMS and the floor disagree: picks with no scan, idle scanners, trailers waiting with no receipt','Answers questions in short, cited lines and works out how many more pickers the day needs']},
+    {a:'wh', n:'Receiving Reconciler', j:'Matches what arrived at the dock with the ASN and the PO, and lists shorts, overs and wrong items before put-away.', s:['ASN','PO','Receipts']},
+    {a:'wh', n:'Cycle Count Planner', j:'Picks the locations most likely to be wrong and builds a short daily count list instead of a yearly stocktake.', s:['WMS','Adjustments','Pick errors']},
+    {a:'wh', n:'Returns Triage', j:'Sorts customer returns into restock, refurbish or write-off, and spots repeat returners and faulty batches.', s:['Returns','Orders','Quality notes']},
+    {a:'wh', n:'Slotting Advisor', j:'Suggests which items to move closer to dispatch as demand changes, and how many pick-metres it saves.', s:['WMS locations','Pick history']},
+
+    {a:'tr', n:'Shipment Tracking', live:1, v:'transport.mp4', p:'transport_poster.jpg', len:'1 min 45 s',
+     j:'Answers “where is my shipment?” and “what arrives tomorrow?” from orders, ASNs, carrier milestones and supplier emails.',
+     s:['ERP orders','ASN','Carrier events','Email'],
+     pts:['Trusts timestamped system records first and flags newer emails that disagree as a risk','Catches emails with the wrong year, the wrong PO or the wrong sender, and says why they were ignored','Keeps the conversation, so follow-ups like “how has it changed?” just work']},
+    {a:'tr', n:'Freight Rate Checker', j:'Checks every freight quote and invoice line against the agreed rate card and flags what doesn’t match.', s:['Rate cards','Quotes','Invoices']},
+    {a:'tr', n:'Carrier Scorecard', j:'Measures each carrier and forwarder on transit time, damage and missed milestones, lane by lane.', s:['Carrier events','Claims']},
+    {a:'tr', n:'Detention & Demurrage Watch', j:'Counts down free days on every container at port and warns before detention and demurrage charges start.', s:['Container events','Contracts']},
+    {a:'tr', n:'Delivery Exception Handler', j:'Picks up failed or late deliveries from carrier feeds and drafts the fix: rebook, reroute or tell the customer.', s:['Carrier events','Orders','Email']},
+
+    {a:'fin', n:'Logistics Invoice Accrual Coder', live:1, v:'m6.mp4', p:'m6_poster.jpg', len:'1 min 39 s',
+     j:'Reads forwarder, broker and courier invoices in any layout or language and codes each charge to the right GL account.',
+     s:['Invoice inbox','GL codes','Shipments'],
+     pts:['Holds duplicates, changed bank details and totals that don’t add up, each with a reason','Raises a security alert when a document tries to give it instructions','Drafts the month-end accrual email for finance, split by currency']},
+    {a:'fin', n:'Landed Cost Calculator', j:'Spreads freight, duty and fees across each shipment’s items to give the true cost per unit.', s:['Invoices','Customs entries','PO lines']},
+    {a:'fin', n:'Tariff Code Helper', j:'Suggests the tariff code for new items from the product description, with its reasons, for a broker to confirm.', s:['Item master','Tariff schedule']},
+    {a:'fin', n:'Three-way Match Resolver', j:'Works through PO, receipt and invoice mismatches and says which ones to pay, hold or query with the supplier.', s:['PO','Receipts','Invoices']},
+
+    {a:'cust', n:'Order Promise Assistant', j:'Gives sales a realistic delivery date for a new order from stock, inbound shipments and lead times.', s:['Stock','Inbound','Lead times']},
+    {a:'cust', n:'Customer Delay Notifier', j:'Spots customer orders hit by a late shipment and drafts the update for the account manager to send.', s:['Orders','Shipments','CRM']},
+    {a:'cust', n:'Backorder Prioritiser', j:'When stock is short, ranks backorders by customer, margin and due date and proposes who gets what.', s:['Backorders','Customer tiers','Stock']}
+  ];
+
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const PLAY = '<svg viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>';
+  const state = {area:'all', status:'all', q:''};
+  const $ = id => document.getElementById(id);
+
+  const live = AGENTS.filter(x => x.live).length;
+  $('tally').innerHTML = [['Agents',AGENTS.length,''],['Live demos',live,'live'],['Areas',AREAS.length,'']]
+    .map(([t,n,c]) => `<div class="${c}"><dt>${t}</dt><dd>${n}</dd></div>`).join('');
+
+  const deptBtn = (id,name,count,icon) =>
+    `<button type="button" data-a="${id}" aria-pressed="${state.area===id}">${icon}<b>${name}</b><span class="c">${count}</span></button>`;
+  const drawDepts = () => {
+    $('depts').innerHTML = AREAS.map(ar => {
+      const all = AGENTS.filter(x => x.a === ar.id), l = all.filter(x => x.live).length;
+      return deptBtn(ar.id, esc(ar.name), `${all.length} agents${l ? ` · ${l} live` : ''}`, ICON[ar.id]);
+    }).join('');
+  };
+
+  const card = x => {
+    const area = AREAS.find(a => a.id === x.a);
+    const thumb = x.live
+      ? `<button class="thumb" type="button" data-play="${esc(x.n)}" aria-label="Play ${esc(x.n)} demo"><img src="video/${x.p}" alt="" loading="lazy"><span class="pill live">Live demo</span><span class="play">${PLAY}Watch demo</span></button>`
+      : `<div class="thumb"><span class="art">${ICON[x.a]}</span><span class="pill">Planned</span></div>`;
+    const foot = x.live
+      ? `<span>${x.len}</span><button type="button" data-play="${esc(x.n)}">Watch demo</button>`
+      : `<span>${esc(area.name)}</span><a href="./#early-access">I’d use this</a>`;
+    return `<article class="card">${thumb}<div class="body"><h3>${esc(x.n)}</h3><p>${esc(x.j)}</p><div class="src">${x.s.map(s => `<span>${esc(s)}</span>`).join('')}</div></div><div class="foot">${foot}</div></article>`;
+  };
+
+  const match = x => (state.status === 'all' || (state.status === 'live') === !!x.live)
+    && (state.area === 'all' || x.a === state.area)
+    && (!state.q || (x.n + ' ' + x.j + ' ' + x.s.join(' ')).toLowerCase().includes(state.q));
+
+  const draw = () => {
+    const shown = AGENTS.filter(match);
+    $('list').innerHTML = AREAS.map(ar => {
+      const g = shown.filter(x => x.a === ar.id).sort((p,q) => (q.live|0) - (p.live|0));
+      if (!g.length) return '';
+      return `<section class="group" id="area-${ar.id}"><div class="ghead"><div><h2>${esc(ar.name)}</h2><p>${esc(ar.blurb)}</p></div><p class="small">${g.length} shown</p></div><div class="grid">${g.map(card).join('')}</div></section>`;
+    }).join('') || '<p class="empty">No agents match. Try another word, or clear the filters.</p>';
+    $('count').textContent = `${shown.length} of ${AGENTS.length} agents`;
+    for (const b of document.querySelectorAll('#depts button')) b.setAttribute('aria-pressed', state.area === b.dataset.a);
+  };
+
+  drawDepts(); draw();
+
+  $('depts').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.area = state.area === b.dataset.a ? 'all' : b.dataset.a;
+    draw();
+    document.querySelector('.bar').scrollIntoView({block:'start'});
+  });
+  $('seg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.status = b.dataset.s;
+    for (const x of $('seg').children) x.setAttribute('aria-pressed', x === b);
+    draw();
+  });
+  $('q').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); draw(); });
+
+  const dlg = $('dlg'), vid = $('dVid');
+  const open = name => {
+    const x = AGENTS.find(a => a.n === name); if (!x) return;
+    $('dTag').textContent = AREAS.find(a => a.id === x.a).name;
+    $('dTitle').textContent = x.n;
+    $('dJob').textContent = x.j;
+    $('dLen').textContent = x.len + ' · fictional sample data';
+    $('dPts').innerHTML = x.pts.map(p => `<li>${esc(p)}</li>`).join('');
+    vid.poster = 'video/' + x.p; vid.src = 'video/' + x.v;
+    dlg.showModal();
+    vid.play().catch(() => {});
+  };
+  $('list').addEventListener('click', e => { const b = e.target.closest('[data-play]'); if (b) open(b.dataset.play); });
+  $('dClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { vid.pause(); vid.removeAttribute('src'); vid.load(); });
+
+  addEventListener('claude:export', e => e.detail.setRows('#list', AGENTS.map(x => ({
+    Agent:x.n, Area:AREAS.find(a => a.id === x.a).name, Status:x.live ? 'Live demo' : 'Planned', Job:x.j, 'Data it uses':x.s.join(', ')
+  }))));
+}
+</script>
+</body>
+</html>
