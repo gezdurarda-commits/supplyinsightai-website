@@ -284,7 +284,7 @@ footer p{color:var(--bandMuted);margin:0 0 18px;font-size:15px}
       </div>
       <div>
         <h3>Contact us</h3>
-        <p><a href="mailto:contact@supplyinsightai.com">contact@supplyinsightai.com</a></p>
+        <p><a href="mailto:arda@supplyinsightai.com">arda@supplyinsightai.com</a><br><a href="mailto:hriddhi@supplyinsightai.com">hriddhi@supplyinsightai.com</a></p>
       </div>
     </div>
     <div class="legal"><span>© 2026 SupplyInsight AI</span><a href="#top">Back to top</a></div>
@@ -309,7 +309,7 @@ footer p{color:var(--bandMuted);margin:0 0 18px;font-size:15px}
   document.getElementById('sound').addEventListener('click', playFull);
   document.getElementById('watch').addEventListener('click', () => setTimeout(playFull, 450));
 
-  const ENDPOINT = 'https://formsubmit.co/ajax/contact@supplyinsightai.com';
+  const ENDPOINT = 'https://formsubmit.co/ajax/arda@supplyinsightai.com';
   const wire = (formId, noteId, subject, msg) => {
     const f = document.getElementById(formId), n = document.getElementById(noteId);
     f.addEventListener('submit', async e => {
@@ -320,13 +320,13 @@ footer p{color:var(--bandMuted);margin:0 0 18px;font-size:15px}
       n.style.color = ''; n.textContent = 'Sending…';
       try {
         const data = Object.fromEntries(new FormData(f));
-        data._subject = subject; data._template = 'table'; data._captcha = 'false';
+        data._subject = subject; data._template = 'table'; data._captcha = 'false'; data._cc = 'hriddhi@supplyinsightai.com';
         const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
         if (!r.ok) throw new Error(r.status);
         n.textContent = msg; f.reset();
       } catch {
         n.style.color = '#f2a29b';
-        n.innerHTML = 'Something went wrong. Please email <a href="mailto:contact@supplyinsightai.com">contact@supplyinsightai.com</a>.';
+        n.innerHTML = 'Something went wrong. Please email <a href="mailto:arda@supplyinsightai.com">arda@supplyinsightai.com</a>.';
       } finally { btn.disabled = false; }
     });
   };
