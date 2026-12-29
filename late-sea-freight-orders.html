@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Late sea-freight orders | SupplyInsight AI</title>
+<meta name="description" content="For Australian importers: see which sea-freight orders are likely to be late, why, and which customer orders they affect, from the purchase orders and supplier emails you already have.">
+<link rel="canonical" href="https://www.supplyinsightai.com/late-sea-freight-orders.html">
+<meta property="og:title" content="Find out which sea-freight orders will be late, before your customers do">
+<meta property="og:image" content="https://www.supplyinsightai.com/video/transport_poster.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231a62a3%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22%3ESI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Same system as index.html: pale grey paper, black ink, one blue accent, Inter Tight.
+   PICTURE: one late order, shown as three sources that disagree and a date line. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ebebef,#0f1012);--paper:light-dark(#f6f6f8,#17181b);
+  --ink:light-dark(#0b0b0c,#ececf0);--muted:light-dark(#55565c,#a3a4ab);
+  --line:light-dark(#cfd0d6,#2c2d32);--accent:light-dark(#1a62a3,#5aa2e6);
+  --band:#000;--bandInk:#ececf0;--bandMuted:#a3a4ab}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+header.scrolled{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:600;font-size:18px;text-decoration:none;letter-spacing:-.01em;margin-right:auto}
+.nav a.l{text-decoration:none;font-size:15px;color:var(--muted)}
+.nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(32px,5vw,72px) clamp(40px,6vw,88px)}
+h1{font-weight:500;font-size:clamp(36px,4.6vw,60px);line-height:1.04;letter-spacing:-.025em;margin:0 0 22px;text-wrap:balance}
+h2{font-weight:500;font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.45;margin:0 0 28px;max-width:32em;font-style:italic}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.small{font-size:14px;color:var(--muted);margin:0}
+.intro{color:var(--muted);max-width:40em;margin:0 0 28px}
+
+/* example order */
+:root{--late:light-dark(#b3261e,#f2958c);--lateInk:light-dark(#fff,#1a0605)}
+.order{margin:0;background:var(--paper);border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(0,0,0,.45)}
+.order>*{padding-inline:clamp(16px,2.4vw,28px)}
+.order .top{display:flex;justify-content:space-between;align-items:start;gap:16px;padding-block:20px 16px}
+.order h3{font-weight:600;font-size:19px;line-height:1.25;margin:0 0 2px;letter-spacing:-.01em}
+.risk{flex:none;font-size:14px;font-weight:500;line-height:1.3;padding:4px 12px;border-radius:99px;background:var(--late);color:var(--lateInk)}
+.line{padding-block:52px 60px;border-block:1px solid var(--line)}
+.track{position:relative;height:2px;background:var(--ink);margin-inline:44px}
+.track i{position:absolute;left:0;right:0;top:-1px;height:4px;background:var(--late)}
+.track span{position:absolute;top:0;transform:translateX(-50%);width:104px;text-align:center;font-size:14px;line-height:1.25;color:var(--muted)}
+.track span::before{content:"";position:absolute;left:50%;top:-6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.track span b{position:absolute;left:0;right:0;top:-34px;color:var(--ink);font-weight:600;font-size:15px}
+.track span em{display:block;font-style:normal;padding-top:14px}
+.track .new::before{background:var(--late);border-color:var(--late)}
+.facts{margin:0;padding-block:6px}
+.facts div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 16px;padding-block:11px;font-size:15px;line-height:1.45}
+.facts div+div{border-top:1px solid var(--line)}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0}
+.order figcaption{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-block:12px}
+
+.sec{padding-block:clamp(40px,6vw,88px);border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
+.steps li{border-top:1px solid var(--ink);padding-top:12px;font-size:16px;color:var(--muted)}
+.steps b{display:block;color:var(--ink);font-weight:600;font-size:18px;line-height:1.25;margin-bottom:6px}
+.see{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,56px);align-items:center}
+.see p{margin:0 0 14px}
+.player{background:#0f1419;aspect-ratio:16/9;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.player video{width:100%;height:100%;object-fit:contain}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.two h2{font-size:clamp(26px,2.8vw,36px)}
+.two ul{margin:0;padding:0;list-style:none}
+.two li{border-top:1px solid var(--line);padding-block:14px;color:var(--muted)}
+.two li b{display:block;color:var(--ink);font-weight:600}
+
+/* early access band */
+.band{background:var(--band);color:var(--bandInk);padding-block:clamp(48px,7vw,104px)}
+.band .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px)}
+.band h2{color:var(--bandInk)}
+.band .grid>div>p{color:var(--bandMuted);margin:0;max-width:28em}
+form{display:grid;gap:18px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+label{display:grid;gap:6px;font-size:14px;color:var(--bandInk)}
+label span{color:var(--bandMuted);font-size:13px}
+input,textarea{font:16px/1.4 inherit;font-family:inherit;color:var(--bandInk);background:transparent;border:0;border-bottom:1px solid #55565c;padding:10px 0;border-radius:0;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{border-bottom-color:var(--bandInk);outline:none}
+.band .btn{background:var(--bandInk);color:#000;border-color:var(--bandInk);justify-self:start}
+.note{font-size:14px;color:#9fd0a8;min-height:1.4em;margin:0}
+
+/* footer */
+footer{background:var(--band);color:var(--bandInk);border-top:1px solid #2c2d32;padding-block:clamp(40px,5vw,72px) 32px}
+footer .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+footer h3{font-weight:500;font-size:26px;margin:0 0 10px;letter-spacing:-.01em}
+footer p{color:var(--bandMuted);margin:0 0 18px;font-size:15px}
+.sub{display:flex;gap:8px;flex-wrap:wrap}
+.sub input{flex:1 1 220px;border:1px solid #55565c;padding:12px 14px}
+.legal{margin-top:48px;font-size:13px;color:#7c7d84;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+
+.plain{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font-size:14px;color:var(--bandMuted)}
+footer{padding-block:28px}
+@media (max-width:900px){
+  .hero,.see{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .nav a.l{display:none}
+  .two,.band .grid,.row2{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .facts div{grid-template-columns:minmax(0,1fr)}
+  .track{margin-inline:36px}
+  .track span{width:88px}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="./">SupplyInsight AI</a>
+    <a class="l" href="#how">How it works</a>
+    <a class="l" href="agents.html">All agents</a>
+    <a class="l" href="./#about">About us</a>
+    <a class="btn" href="#book">Book a demo</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>Find out which sea-freight orders will be late, before your customers do</h1>
+      <p class="lede">For Australian importers. We check your open orders against shipment records and supplier emails, then show you which orders are slipping, why, and which customers are affected.</p>
+      <div class="cta">
+        <a class="btn" href="#book">Book a demo</a>
+        <a class="btn ghost" href="#video">Watch a short video</a>
+      </div>
+      <p class="small">Built by supply chain professionals. Works alongside your ERP.</p>
+    </div>
+
+    <figure class="order">
+      <div class="top">
+        <div><h3>PO-60217, Ningbo to Sydney</h3><p class="small">480 cartons of kitchenware, one 40 ft container</p></div>
+        <span class="risk">At risk</span>
+      </div>
+      <div class="line">
+        <div class="track">
+          <i style="left:57.14%"></i>
+          <span style="left:0"><b>Mon 1 Feb</b><em>ETA in your ERP</em></span>
+          <span style="left:57.14%"><b>Fri 5 Feb</b><em>Customer order due</em></span>
+          <span class="new" style="left:100%"><b>Mon 8 Feb</b><em>ETA in the email</em></span>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Supplier email</dt><dd>“Container moved to the next vessel. New ETA Sydney 8 February.”</dd></div>
+        <div><dt>What it means</dt><dd>The goods land three days after customer order SO-8120 is due.</dd></div>
+        <div><dt>Ready for you</dt><dd>A draft asking the forwarder to confirm, and a draft update for the customer.</dd></div>
+      </dl>
+      <figcaption>Example with made-up data</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap sec" id="how">
+    <h2>The warning is often already in someone's inbox</h2>
+    <p class="intro">A supplier mentions a missed vessel in an email. The ERP still shows the old date, and nobody connects the two until the customer asks. We connect them for you.</p>
+    <ol class="steps">
+      <li><b>Reads what you already have</b>Open purchase orders, shipment records, and emails from suppliers and forwarders.</li>
+      <li><b>Finds dates that disagree</b>A newer email that contradicts your system is marked as a risk until someone confirms it.</li>
+      <li><b>Shows who is affected</b>Each late shipment is matched to the customer orders waiting on it.</li>
+      <li><b>Drafts the next message</b>You check it, change it and send it. Nothing goes out on its own.</li>
+    </ol>
+  </section>
+
+  <section class="wrap sec see" id="video">
+    <div class="player"><video id="vid" src="video/transport.mp4" poster="video/transport_poster.jpg" controls preload="none" playsinline aria-label="Shipment Tracking demo"></video></div>
+    <div>
+      <h2>Ask where an order is</h2>
+      <p>Our Shipment Tracking demo answers questions such as “what arrives tomorrow?” and links every answer to the record or email behind it.</p>
+      <p>It also catches emails that quote the wrong order number or the wrong year, and tells you why it ignored them.</p>
+      <p class="small">1 min 45 s, made-up sample data</p>
+    </div>
+  </section>
+
+  <section class="wrap sec two">
+    <div>
+      <h2>What we'd need from you</h2>
+      <ul>
+        <li><b>Your open purchase orders</b>An export from your ERP or a spreadsheet.</li>
+        <li><b>Your shipment records</b>The list you or your forwarder keep, with current ETAs.</li>
+        <li><b>Supplier and forwarder emails</b>Only the ones about those orders.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What to know before you book</h2>
+      <ul>
+        <li><b>It doesn't track containers live yet</b>Dates come from your records and emails, so they are as current as those are.</li>
+        <li><b>It doesn't replace your ERP</b>Your team keeps working in the system it uses now.</li>
+        <li><b>We're looking for early customers</b>What you tell us will shape what we build next, starting with the cost of each delay.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<section class="band" id="book">
+  <div class="wrap grid">
+    <div>
+      <h2>Book a demo</h2>
+      <p>Leave your details and we'll email you to arrange a time. We'll show you the product with sample data and talk through how late orders affect your business.</p>
+    </div>
+    <form id="demo" novalidate>
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="row2">
+        <label for="dName">Name <span>(required)</span><input id="dName" name="name" autocomplete="name" required></label>
+        <label for="dCompany">Company <span>(required)</span><input id="dCompany" name="company" autocomplete="organization" required></label>
+      </div>
+      <div class="row2">
+        <label for="dEmail">Work email <span>(required)</span><input id="dEmail" name="email" type="email" autocomplete="email" required></label>
+        <label for="dPhone">Phone<input id="dPhone" name="phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <label for="dDetails">What do you import, and what usually goes wrong?<textarea id="dDetails" name="details"></textarea></label>
+      <button class="btn" type="submit">Book a demo</button>
+      <p class="note" id="dNote" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap plain"><span>© 2026 SupplyInsight AI</span><a href="mailto:contact@supplyinsightai.com">contact@supplyinsightai.com</a><a href="#top">Back to top</a></div>
+</footer>
+
+<script>
+{
+  const header = document.querySelector('header');
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+  const f = document.getElementById('demo'), n = document.getElementById('dNote');
+  f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const bad = [...f.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
+      if (bad) { n.style.color = '#f2a29b'; n.textContent = bad.type === 'email' && bad.value.trim() ? 'Please check the email address.' : 'Please fill in the required fields.'; bad.focus(); return; }
+      const btn = f.querySelector('button'); btn.disabled = true;
+      n.style.color = ''; n.textContent = 'Sending…';
+      try {
+        const data = Object.fromEntries(new FormData(f));
+        data._subject = 'Demo request: late sea-freight orders (website)'; data._template = 'table'; data._captcha = 'false';
+        const r = await fetch('https://formsubmit.co/ajax/contact@supplyinsightai.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        if (!r.ok) throw new Error(r.status);
+        n.textContent = "Thanks. We'll email you to arrange a time."; f.reset();
+      } catch {
+        n.style.color = '#f2a29b';
+        n.innerHTML = 'Something went wrong. Please email <a href="mailto:contact@supplyinsightai.com">contact@supplyinsightai.com</a>.';
+      } finally { btn.disabled = false; }
+    });
+  }
+</script>
+</body>
+</html>
